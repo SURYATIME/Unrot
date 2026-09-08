@@ -54,5 +54,13 @@
     <string name="proceed_to_app">Proceed to %1$s?</string>
     <string name="yes_proceed">Yes, proceed</string>
     <string name="no_im_done">No, I\'m done</string>
+    <string name="no_scroll_title">Anti-Doomscroll (No Scroll)</string>
+    <string name="no_scroll_desc">Prevents infinite scrolling on Instagram Reels and YouTube Shorts.</string>
+    <string name="no_scroll_instagram">Block Scroll on Instagram Reels</string>
+    <string name="no_scroll_youtube">Block Scroll on YouTube Shorts</string>
+    <string name="no_scroll_accessibility_required">Accessibility service is required for scroll detection.</string>
+    <string name="enable_accessibility">Grant Accessibility Permission</string>
+    <string name="accessibility_service_label">Unrot Anti-Doomscroll Service</string>
+    <string name="accessibility_service_desc">Detects infinite scrolling in Instagram Reels and YouTube Shorts to help break doomscroll loops.</string>
 
 </resources>

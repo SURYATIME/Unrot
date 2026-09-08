@@ -16,5 +16,7 @@ object DatabaseModule {
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): UnrotDatabase =
-        Room.databaseBuilder(context, UnrotDatabase::class.java, "unrot.db").build()
+        Room.databaseBuilder(context, UnrotDatabase::class.java, "unrot.db")
+            .fallbackToDestructiveMigration()
+            .build()
 }

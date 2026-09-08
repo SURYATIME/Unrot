@@ -13,7 +13,7 @@ import androidx.room.RoomDatabase
         ScheduleWindowEntity::class,
         UserSettingsEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class UnrotDatabase : RoomDatabase() {

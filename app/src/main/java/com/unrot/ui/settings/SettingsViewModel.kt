@@ -18,7 +18,8 @@ import javax.inject.Inject
 
 data class SettingsUiState(
     val settings: UserSettingsEntity = UserSettingsEntity(),
-    val tamperCooldownSeconds: Int = 0
+    val tamperCooldownSeconds: Int = 0,
+    val isAccessibilityEnabled: Boolean = false
 )
 
 @HiltViewModel
@@ -34,8 +35,32 @@ class SettingsViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             settingsRepository.observeSettings().collect { settings ->
-                _state.update { it.copy(settings = settings) }
+                _state.update {
+                    it.copy(
+                        settings = settings,
+                        isAccessibilityEnabled = permissionRepository.isAccessibilityServiceEnabled()
+                    )
+                }
             }
+        }
+    }
+
+    fun checkPermissions() {
+        val accessibilityEnabled = permissionRepository.isAccessibilityServiceEnabled()
+        _state.update { it.copy(isAccessibilityEnabled = accessibilityEnabled) }
+    }
+
+    fun toggleNoScrollInstagram(enabled: Boolean) {
+        viewModelScope.launch {
+            val current = settingsRepository.getSettings()
+            settingsRepository.saveSettings(current.copy(noScrollInstagram = enabled))
+        }
+    }
+
+    fun toggleNoScrollYoutube(enabled: Boolean) {
+        viewModelScope.launch {
+            val current = settingsRepository.getSettings()
+            settingsRepository.saveSettings(current.copy(noScrollYoutube = enabled))
         }
     }
 
@@ -73,4 +98,5 @@ class SettingsViewModel @Inject constructor(
 
     fun usageIntent() = permissionRepository.usageAccessIntent()
     fun overlayIntent() = permissionRepository.overlayIntent()
+    fun accessibilityIntent() = permissionRepository.accessibilityIntent()
 }

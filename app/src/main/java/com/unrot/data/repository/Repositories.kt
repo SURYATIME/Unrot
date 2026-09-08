@@ -7,6 +7,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
+import android.text.TextUtils
 import com.unrot.data.db.AppBucketEntity
 import com.unrot.data.db.BlockEventEntity
 import com.unrot.data.db.BreathingEventEntity
@@ -331,6 +332,23 @@ class PermissionRepository @Inject constructor(
         return pm.isIgnoringBatteryOptimizations(context.packageName)
     }
 
+    fun isAccessibilityServiceEnabled(): Boolean {
+        val expectedService = "${context.packageName}/com.unrot.service.NoScrollAccessibilityService"
+        val enabledServices = Settings.Secure.getString(
+            context.contentResolver,
+            Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+        ) ?: return false
+        val colonSplitter = TextUtils.SimpleStringSplitter(':')
+        colonSplitter.setString(enabledServices)
+        while (colonSplitter.hasNext()) {
+            val componentName = colonSplitter.next()
+            if (componentName.equals(expectedService, ignoreCase = true)) {
+                return true
+            }
+        }
+        return false
+    }
+
     fun usageAccessIntent(): Intent =
         Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
 
@@ -344,4 +362,7 @@ class PermissionRepository @Inject constructor(
         Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
             data = Uri.parse("package:${context.packageName}")
         }
+
+    fun accessibilityIntent(): Intent =
+        Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
 }

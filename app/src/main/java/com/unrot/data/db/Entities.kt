@@ -71,5 +71,7 @@ data class UserSettingsEntity(
     val dailyResetHour: Int = 0,
     val defaultTopUpMinutes: Int = 5,
     val notificationsEnabled: Boolean = true,
-    val onboardingComplete: Boolean = false
+    val onboardingComplete: Boolean = false,
+    val noScrollInstagram: Boolean = false,
+    val noScrollYoutube: Boolean = false
 )
